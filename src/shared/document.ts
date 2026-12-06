@@ -18,5 +18,7 @@ export type LogEntry = {
   text: string;
   result?: "correct" | "wrong";
   observation?: Observation;
+  /** 非线性接收实验的结构化试验记录（TrialRecord 快照） */
+  experiment?: unknown;
 };
 export const budgetSeconds = 120;

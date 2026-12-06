@@ -3,6 +3,7 @@ import { SkyCanvas, ScanPanel } from "../features/scan";
 import { TuningPanel } from "../features/tuning";
 import { FilterPanel } from "../features/filtering";
 import { AnalysisPanel, Waterfall } from "../features/analysis";
+import { NonlinearLab } from "../features/nonlinear";
 import { LogPanel } from "../features/log";
 export function Workspace() {
   const radio = useObservatory();
@@ -64,6 +65,7 @@ export function Workspace() {
             claim={radio.claim}
             remaining={radio.remaining}
           />
+          <NonlinearLab onLog={radio.logExperiment} />
         </div>
         <aside>
           <LogPanel entries={radio.entries} review={radio.setSelected} />

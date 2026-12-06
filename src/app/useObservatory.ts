@@ -13,6 +13,7 @@ import { capture } from "../features/tuning";
 import { averageSpectrum } from "../features/filtering";
 import { findCandidates, judge } from "../features/analysis";
 import { appendLog } from "../features/log";
+import type { TrialRecord } from "../features/nonlinear";
 export function useObservatory() {
   const [pointing, setPointing] = useState<Pointing>({ ra: 192, dec: 24 });
   const [receiver, setReceiver] = useState<Receiver>({ center: 1420, span: 2, gain: 1 });
@@ -60,6 +61,12 @@ export function useObservatory() {
       ),
     );
   }
+  /** 非线性接收实验：每次真实试验写入一条完整日志（含设置快照与未排除解释） */
+  function logExperiment(record: TrialRecord, text: string) {
+    setEntries((previous) =>
+      appendLog(previous, text, elapsed, { experiment: record }),
+    );
+  }
   return {
     pointing,
     setPointing,
@@ -77,6 +84,7 @@ export function useObservatory() {
     candidates,
     observe,
     claim,
+    logExperiment,
     remaining: budgetSeconds - elapsed,
   };
 }
